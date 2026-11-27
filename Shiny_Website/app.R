@@ -111,11 +111,20 @@ ui <- page_sidebar(
         card_header("Predicted vs. Observed Engagement Scores"),
         
         
-        plotOutput(outputId = "engagementPlot", height = "450px"),
-        
-        hr(),
-        h5("Statistical Takeaway"),
-        uiOutput("qqInterpretation")
+        card_body(
+          fillable = FALSE,
+          style = "overflow-y: auto;",
+          
+          plotOutput(
+            outputId = "engagementPlot",
+            height = "450px",
+            fill = FALSE
+          ),
+          
+          hr(),
+          h5("Statistical Takeaway"),
+          uiOutput("qqInterpretation")
+        )
       )
     ),
     nav_panel(
