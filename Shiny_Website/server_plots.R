@@ -512,20 +512,26 @@ server <- function(input, output, session) {
   )
   
   output$engagementPlot <- renderPlot({
-    observed_scores <- df$engagement_score
-    predicted_scores <- fitted(fitted_model)
-    
-    qqplot(
-      x = predicted_scores,
-      y = observed_scores,
-      pch = 19,
-      col = input$plotColor,
-      xlab = "Predicted engagement score quantiles",
-      ylab = "Observed engagement score quantiles",
-      main = "Q-Q Plot: Predicted vs Observed Engagement Scores"
+    qq_data <- data.frame(
+      predicted = sort(fitted(fitted_model)),
+      observed = sort(df$engagement_score)
     )
-    abline(0, 1, col = "#c2410c", lwd = 2, lty = 2)
-  })
+    
+    ggplot(qq_data, aes(x = predicted, y = observed)) +
+      geom_point(color = input$plotColor, size = 2) +
+      geom_abline(
+        intercept = 0, slope = 1,
+        color = "#c2410c",
+        linewidth = 1,
+        linetype = "dashed"
+      ) +
+      labs(
+        title = "Q-Q Plot: Predicted vs Observed Engagement Scores",
+        x = "Predicted engagement score quantiles",
+        y = "Observed engagement score quantiles"
+      ) +
+      theme_minimal()
+  }, execOnResize = TRUE)
   
   
   # ------------------------------------------
